@@ -28,7 +28,7 @@ public class Main {
         int option;
         int val;
         do {
-            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees: ");
+            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees, 5 - Values In Range: ");
             option = scanner.nextInt();
             switch (option) {
                 case 0:
@@ -84,6 +84,14 @@ public class Main {
                     myTree.printTree();
                     System.out.println("\nRecursively built tree:");
                     myRTree.printTree();
+                    break;
+                case 5:
+                    // read the range and print everything strictly between low and high
+                    System.out.print("Low value: ");
+                    int low = scanner.nextInt();
+                    System.out.print("High value: ");
+                    int high = scanner.nextInt();
+                    System.out.println("Values between " + low + " and " + high + ": " + myTree.getValuesInRange(low, high));
                     break;
             }
         } while (option != 0);

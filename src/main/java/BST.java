@@ -196,6 +196,29 @@ public class BST<T extends Comparable> {
     public ArrayList<T> getValuesInOrder() {
         return doGetValuesInOrder(root,new ArrayList<T>());
     }
+
+    private void doGetValuesInRange(Node<T> curr, T low, T high, ArrayList<T> result) {
+        if (curr == null) return;
+
+        // only go left if there could be smaller values still bigger than low
+        if (curr.getData().compareTo(low) > 0) {
+            doGetValuesInRange(curr.getLeft(), low, high, result);
+        }
+        // add this value if it's between low and high
+        if (curr.getData().compareTo(low) > 0 && curr.getData().compareTo(high) < 0) {
+            result.add(curr.getData());
+        }
+        // only go right if there could be bigger values still smaller than high
+        if (curr.getData().compareTo(high) < 0) {
+            doGetValuesInRange(curr.getRight(), low, high, result);
+        }
+    }
+
+    public ArrayList<T> getValuesInRange(T low, T high) {
+        ArrayList<T> result = new ArrayList<T>();
+        doGetValuesInRange(root, low, high, result);
+        return result;
+    }
     public Integer getHeight() { return calcTreeHeight(root); }
 
 }
